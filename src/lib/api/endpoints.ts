@@ -4,6 +4,7 @@
 
 import { Platform } from "react-native";
 
+import { loadSession } from "@src/auth/storage";
 import { http } from "./http";
 import type {
   ApiFamily,
@@ -230,11 +231,18 @@ export const invitesApi = {
 
 const ASSISTANT_URL = process.env.EXPO_PUBLIC_ASSISTANT_URL ?? "https://family-ai-assistant-m7braajria-zf.a.run.app";
 
+// The Assistant verifies the caller by forwarding this JWT to family-os
+// GET /v1/auth/me, so every Assistant call must carry it.
+async function assistantAuthHeaders(): Promise<Record<string, string>> {
+  const session = await loadSession().catch(() => null);
+  return session?.token ? { Authorization: `Bearer ${session.token}` } : {};
+}
+
 export const telegramApi = {
   generateCode: async (familyId: string) => {
     const res = await fetch(`${ASSISTANT_URL}/telegram/generate-code`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await assistantAuthHeaders()) },
       body: JSON.stringify({ family_id: familyId }),
     });
     if (!res.ok) throw new Error(`Assistant API ${res.status}`);
@@ -335,7 +343,7 @@ export const voiceApi = {
     const form = await buildAudioForm(audioUri);
     // The family's sub-category taxonomy so the Assistant can categorize items.
     if (taxonomy) form.append("subcategories", JSON.stringify(taxonomy));
-    const res = await fetch(`${ASSISTANT_URL}/voice/grocery`, { method: "POST", body: form });
+    const res = await fetch(`${ASSISTANT_URL}/voice/grocery`, { method: "POST", headers: await assistantAuthHeaders(), body: form });
     if (!res.ok) throw new Error(`Assistant voice API ${res.status}`);
     return res.json() as Promise<VoiceGroceryResult>;
   },
@@ -343,7 +351,7 @@ export const voiceApi = {
   // Free-form note: returns the transcript as the body + an LLM-generated title.
   note: async (audioUri: string): Promise<VoiceNoteResult> => {
     const form = await buildAudioForm(audioUri);
-    const res = await fetch(`${ASSISTANT_URL}/voice/note`, { method: "POST", body: form });
+    const res = await fetch(`${ASSISTANT_URL}/voice/note`, { method: "POST", headers: await assistantAuthHeaders(), body: form });
     if (!res.ok) throw new Error(`Assistant voice API ${res.status}`);
     return res.json() as Promise<VoiceNoteResult>;
   },
@@ -351,7 +359,7 @@ export const voiceApi = {
   // To-do tasks: returns a list of task titles parsed from the clip.
   chore: async (audioUri: string): Promise<VoiceChoreResult> => {
     const form = await buildAudioForm(audioUri);
-    const res = await fetch(`${ASSISTANT_URL}/voice/chore`, { method: "POST", body: form });
+    const res = await fetch(`${ASSISTANT_URL}/voice/chore`, { method: "POST", headers: await assistantAuthHeaders(), body: form });
     if (!res.ok) throw new Error(`Assistant voice API ${res.status}`);
     return res.json() as Promise<VoiceChoreResult>;
   },
@@ -359,7 +367,7 @@ export const voiceApi = {
   // Project: returns the transcript as the description + an LLM-generated name.
   project: async (audioUri: string): Promise<VoiceProjectResult> => {
     const form = await buildAudioForm(audioUri);
-    const res = await fetch(`${ASSISTANT_URL}/voice/project`, { method: "POST", body: form });
+    const res = await fetch(`${ASSISTANT_URL}/voice/project`, { method: "POST", headers: await assistantAuthHeaders(), body: form });
     if (!res.ok) throw new Error(`Assistant voice API ${res.status}`);
     return res.json() as Promise<VoiceProjectResult>;
   },
@@ -372,7 +380,7 @@ export const voiceApi = {
   ): Promise<VoicePaymentResult> => {
     const form = await buildAudioForm(audioUri);
     if (context) form.append("context", JSON.stringify(context));
-    const res = await fetch(`${ASSISTANT_URL}/voice/payment`, { method: "POST", body: form });
+    const res = await fetch(`${ASSISTANT_URL}/voice/payment`, { method: "POST", headers: await assistantAuthHeaders(), body: form });
     if (!res.ok) throw new Error(`Assistant voice API ${res.status}`);
     return res.json() as Promise<VoicePaymentResult>;
   },
@@ -385,7 +393,7 @@ export const voiceApi = {
   ): Promise<VoiceEventResult> => {
     const form = await buildAudioForm(audioUri);
     if (context) form.append("context", JSON.stringify(context));
-    const res = await fetch(`${ASSISTANT_URL}/voice/event`, { method: "POST", body: form });
+    const res = await fetch(`${ASSISTANT_URL}/voice/event`, { method: "POST", headers: await assistantAuthHeaders(), body: form });
     if (!res.ok) throw new Error(`Assistant voice API ${res.status}`);
     return res.json() as Promise<VoiceEventResult>;
   },
