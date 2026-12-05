@@ -10,8 +10,9 @@
  * renders this on today's column; `useNowMinutes` keeps the clock ticking.
  */
 
-import React, { useEffect, useRef, useState } from "react";
-import { Animated, Easing, Platform, StyleSheet, View } from "react-native";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Animated, Easing, Platform, ScrollView, StyleSheet, View } from "react-native";
+import type { LayoutChangeEvent } from "react-native";
 
 const LINE_H = 2;
 const DOT = 13;
@@ -115,3 +116,36 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
 });
+
+/** Fraction of the visible grid height above the now-line on first open. */
+const NOW_ANCHOR = 0.2;
+
+/**
+ * Scroll a time-grid ScrollView so the current time sits ~20% from the top
+ * of the visible area when the view opens (instead of at the 06:00 start).
+ * Runs once per mount — each Day / 3-day / Week view is its own mount, so
+ * switching views re-anchors, but the per-minute clock tick never yanks the
+ * user's scroll. Works on web + native: we wait for the viewport layout and
+ * then `scrollTo` on the next frame (web ignores scrollTo before layout).
+ *
+ * `nowTop` is the line's px offset in the grid; null (now outside the grid)
+ * falls back to the bottom of the grid, the nearest edge.
+ */
+export function useScrollToNow(nowTop: number | null) {
+  const ref = useRef<ScrollView>(null);
+  const done = useRef(false);
+  const nowTopRef = useRef(nowTop);
+  nowTopRef.current = nowTop;
+
+  const onLayout = useCallback((e: LayoutChangeEvent) => {
+    if (done.current) return;
+    const viewH = e.nativeEvent.layout.height;
+    if (!viewH) return;
+    done.current = true;
+    const target = nowTopRef.current ?? Number.MAX_SAFE_INTEGER;
+    const y = Math.max(0, target - viewH * NOW_ANCHOR);
+    requestAnimationFrame(() => ref.current?.scrollTo({ y, animated: false }));
+  }, []);
+
+  return { ref, onLayout };
+}

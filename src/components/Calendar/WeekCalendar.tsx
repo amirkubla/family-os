@@ -19,7 +19,7 @@ import { useFamilyStore } from "@src/store/useFamilyStore";
 import { eventOccursOn } from "@src/utils/recurrence";
 import { C } from "@src/ui/tokens";
 import { TEXT_RIGHT, RTL_ROW } from "@src/ui/rtl";
-import NowIndicator, { useNowMinutes } from "./NowIndicator";
+import NowIndicator, { useNowMinutes, useScrollToNow } from "./NowIndicator";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -232,6 +232,7 @@ export default function WeekCalendar({
     if (g < GRID_START_HOUR * 60 || g > GRID_END_HOUR * 60) return null;
     return ((g - GRID_START_HOUR * 60) / 60) * HOUR_HEIGHT;
   }, [nowMinutes]);
+  const nowScroll = useScrollToNow(nowTop);
 
   const goBack = useCallback(() => setWeekOffset((o) => o - 1), []);
   const goForward = useCallback(() => setWeekOffset((o) => o + 1), []);
@@ -409,7 +410,13 @@ export default function WeekCalendar({
           the full width and line up with the day headers + all-day band (which
           sit outside the ScrollView — on web RTL the scrollbar otherwise insets
           the columns and shifts them right of the band). */}
-      <ScrollView style={styles.gridScroll} nestedScrollEnabled showsVerticalScrollIndicator={false}>
+      <ScrollView
+        ref={nowScroll.ref}
+        onLayout={nowScroll.onLayout}
+        style={styles.gridScroll}
+        nestedScrollEnabled
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.gridContainer}>
           {/* Hour rows — gridlines + labels */}
           {hours.map((hour) => {

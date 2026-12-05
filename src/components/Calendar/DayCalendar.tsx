@@ -20,7 +20,7 @@ import { useAllKidBlocksForDate } from "@src/store/scheduleSelectors";
 import { useFamilyStore } from "@src/store/useFamilyStore";
 import { C, S, R } from "@src/ui/tokens";
 import { TEXT_RIGHT, RTL_ROW } from "@src/ui/rtl";
-import NowIndicator, { useNowMinutes } from "./NowIndicator";
+import NowIndicator, { useNowMinutes, useScrollToNow } from "./NowIndicator";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -280,6 +280,7 @@ export default function DayCalendar({
     if (g < GRID_START_HOUR * 60 || g > GRID_END_HOUR * 60) return null;
     return ((g - GRID_START_HOUR * 60) / 60) * HOUR_HEIGHT;
   }, [nowMinutes]);
+  const nowScroll = useScrollToNow(nowTop);
 
   return (
     <View style={styles.root}>
@@ -314,7 +315,13 @@ export default function DayCalendar({
 
       {/* Time grid. Hide the scroll indicator so the column lines up with the
           all-day band above (which sits outside the ScrollView). */}
-      <ScrollView style={styles.gridScroll} nestedScrollEnabled showsVerticalScrollIndicator={false}>
+      <ScrollView
+        ref={nowScroll.ref}
+        onLayout={nowScroll.onLayout}
+        style={styles.gridScroll}
+        nestedScrollEnabled
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.gridContainer}>
           {/* Hour rows */}
           {hours.map((hour) => {
