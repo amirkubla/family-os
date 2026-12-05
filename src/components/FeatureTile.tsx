@@ -22,6 +22,7 @@ import { LinearGradient } from "expo-linear-gradient";
 
 import { C, R, S, SHADOW } from "@src/ui/tokens";
 import { TEXT_RIGHT } from "@src/ui/rtl";
+import { solidTint } from "@src/ui/tint";
 
 interface Props {
   title: string;
@@ -99,7 +100,7 @@ export default function FeatureTile({
       onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       style={({ pressed }: any) => [
         styles.tile,
-        { backgroundColor: accent + "14", borderColor: accent + "29" },
+        { backgroundColor: solidTint(accent, "14"), borderColor: solidTint(accent, "29") },
         hovered && styles.tileHover,
         pressed && styles.tilePressed,
       ]}

@@ -411,7 +411,7 @@ function CalendarScreen() {
   }, [allFamilyEvents, allBlocks]);
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={["left", "right", "bottom"]}>
       <ScreenScrollView contentContainerStyle={styles.container}>
         {/* Month / Week / Day toggle */}
         <View style={styles.viewToggle}>

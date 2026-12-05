@@ -154,7 +154,7 @@ function ThemeColorSection() {
 export default function CustomizationScreen() {
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <ScreenScrollView contentContainerStyle={styles.container}>
         <Text style={styles.subtitle}>{t("customization.subtitle")}</Text>
 

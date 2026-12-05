@@ -576,7 +576,7 @@ function BudgetScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top"]}>
+    <SafeAreaView style={styles.safe} edges={[]}>
       <ScreenScrollView
         style={styles.scroll}
         contentContainerStyle={styles.content}

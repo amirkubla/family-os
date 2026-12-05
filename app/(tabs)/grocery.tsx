@@ -213,7 +213,7 @@ function GroceryScreen() {
   }));
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={["left", "right", "bottom"]}>
       <ScreenScrollView contentContainerStyle={styles.container}>
         {/* Category tabs */}
         <View style={styles.segments}>

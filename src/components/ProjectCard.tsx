@@ -18,6 +18,7 @@ import { computeProjectProgress } from "@src/models/project";
 import type { FamilyMember } from "@src/models/familyMember";
 import { t, statusLabel } from "@src/i18n";
 import { C, S, SHADOW } from "@src/ui/tokens";
+import { solidTint } from "@src/ui/tint";
 import { useThemeColor } from "@src/ui/useThemeColor";
 import { RTL_ROW, TEXT_RIGHT } from "@src/ui/rtl";
 import { STATUS_COLORS } from "@src/ui/semanticColors";
@@ -144,7 +145,7 @@ export default function ProjectCard({
         onPress={onPress}
         style={({ pressed, hovered }: any) => [
           styles.card,
-          { backgroundColor: theme + "0F", borderColor: theme + "26" },
+          { backgroundColor: solidTint(theme, "0F"), borderColor: solidTint(theme, "26") },
           hovered && [styles.cardHover, { borderColor: theme + "59" }, webShadow(theme)],
           pressed && { transform: [{ scale: 0.985 }] },
         ]}

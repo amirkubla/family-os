@@ -91,7 +91,7 @@ function ProjectsScreen() {
   const activeCount = projects.filter((p) => p.status === "in_progress").length;
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <ScreenScrollView style={styles.list} contentContainerStyle={styles.container}>
         <View style={styles.inner}>
           {projects.length === 0 ? (

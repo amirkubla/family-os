@@ -207,11 +207,11 @@ function ParentScreen() {
   );
 
   if (!member) {
-    return <SafeAreaView style={styles.safe} edges={["top", "bottom"]} />;
+    return <SafeAreaView style={styles.safe} edges={["bottom"]} />;
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <ScreenScrollView contentContainerStyle={styles.container}>
         {/* Member identity — name + avatar as a plain heading (nav is via the
             floating drawer, so there's no back-button header). */}

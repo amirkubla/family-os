@@ -194,7 +194,7 @@ function DocumentsScreen() {
   const isEmpty = subfolders.length === 0 && files.length === 0;
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <ScreenScrollView style={styles.list} contentContainerStyle={styles.container}>
         {/* Breadcrumb */}
         <View style={styles.crumbs}>

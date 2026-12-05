@@ -22,6 +22,7 @@ import {
 } from "@src/lib/choreDisplay";
 import { t } from "@src/i18n";
 import { C, S, SHADOW } from "@src/ui/tokens";
+import { solidTint } from "@src/ui/tint";
 import { useThemeColor } from "@src/ui/useThemeColor";
 import { RTL_ROW, TEXT_RIGHT } from "@src/ui/rtl";
 
@@ -95,8 +96,8 @@ export default function ChoreCard({
   );
 
   // Surface tint: overdue → red wash; else theme wash.
-  const bg = overdue && !chore.done ? C.red + "0D" : theme + "0F";
-  const border = overdue && !chore.done ? C.red + "55" : theme + "26";
+  const bg = overdue && !chore.done ? solidTint(C.red, "0D") : solidTint(theme, "0F");
+  const border = overdue && !chore.done ? solidTint(C.red, "55") : solidTint(theme, "26");
 
   return (
     <Animated.View

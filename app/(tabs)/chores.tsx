@@ -236,7 +236,7 @@ function ChoresScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       {total > 0 && (
         <View style={styles.stickyHead}>
           {/* Progress header */}

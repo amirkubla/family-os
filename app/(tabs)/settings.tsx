@@ -438,7 +438,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={["left", "right", "bottom"]}>
       <ScreenScrollView contentContainerStyle={styles.container}>
 
         {/* ── Family Name card ── */}

@@ -91,7 +91,7 @@ export default function FamilyScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <ScreenScrollView contentContainerStyle={styles.container}>
         {/* ── Family identity hero (no back header — nav is via the drawer).
             A family photo, when set, becomes the hero background. ── */}

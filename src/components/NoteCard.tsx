@@ -19,6 +19,7 @@ import { useFamilyStore } from "@src/store/useFamilyStore";
 import { noteEditedLabel, noteCreatedLabel } from "@src/lib/noteFormat";
 import { t } from "@src/i18n";
 import { C, S, SHADOW } from "@src/ui/tokens";
+import { solidTint } from "@src/ui/tint";
 import { useThemeColor } from "@src/ui/useThemeColor";
 import { RTL_ROW, TEXT_RIGHT } from "@src/ui/rtl";
 import OwnerBadge from "./OwnerBadge";
@@ -67,7 +68,7 @@ export default function NoteCard({ note, index = 0, onPress, onDelete, onToggleP
         onPress={onPress}
         style={({ pressed, hovered }: any) => [
           styles.card,
-          { backgroundColor: theme + "0F", borderColor: theme + "26" },
+          { backgroundColor: solidTint(theme, "0F"), borderColor: solidTint(theme, "26") },
           hovered && [styles.cardHover, { borderColor: theme + "59" }, webShadow(theme)],
           pressed && { transform: [{ scale: 0.985 }] },
         ]}

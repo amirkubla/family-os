@@ -170,7 +170,7 @@ function NotesScreen() {
   const hasNotes = allNotes.length > 0;
 
   return (
-    <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safe} edges={["bottom"]}>
       {/* ── Sticky toolbar ── */}
       {hasNotes && (
         <View style={styles.toolbar}>
